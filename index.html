@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10150f">
+  <meta name="description" content="TISHOT'45 — Urban Arabian Circle">
+  <title>TISHOT'45</title>
+
+  <style>
+    /* ==============================
+       1. VARIABLES & RESET
+    ============================== */
+    :root {
+      --acid: #f0e600;
+      --red: #c9141b;
+      --green: #075b37;
+      --ink: #11130f;
+      --cream: #f5edcf;
+      --muted: #c9c1a5;
+      --line: rgba(245, 237, 207, 0.28);
+      --header-height: 70px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--acid);
+      outline-offset: 4px;
+    }
+
+    /* ==============================
+       2. HEADER & NAVIGATION
+    ============================== */
+    .site-header {
+      position: sticky;
+      z-index: 30;
+      top: 0;
+      display: flex;
+      min-height: var(--header-height);
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 4.5vw;
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 17, 13, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .wordmark {
+      color: var(--acid);
+      font-family: Georgia, serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      text-shadow: 2px 2px 0 var(--red);
+    }
+
+    .wordmark span {
+      margin-left: 4px;
+      color: var(--cream);
+      font-size: 0.48em;
+      letter-spacing: 2px;
+      vertical-align: top;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(15px, 3vw, 42px);
+    }
+
+    .nav a {
+      padding: 9px 0;
+      border-bottom: 1px solid transparent;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: 0.2s ease;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      border-color: var(--acid);
+      color: var(--acid);
+    }
+
+    .menu-toggle {
+      display: none;
+      padding: 8px 10px;
+      border: 1px solid var(--cream);
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+    }
+
+    /* ==============================
+       3. PAGE TRANSITIONS
+    ============================== */
+    main {
+      min-height: 80vh;
+    }
+
+    .page {
+      display: none;
+      animation: appear 0.45s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==============================
+       4. HERO SECTION
+    ============================== */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: calc(100svh - var(--header-height));
+      overflow: hidden;
+      padding: 7vh 7vw 8vh;
+      background: var(--green);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero::before {
+      z-index: -2;
+      background:
+        radial-gradient(
+          ellipse at 80% 15%,
+          rgba(240, 230, 0, 0.28),
+          transparent 27%
+        ),
+        linear-gradient(
+          135deg,
+          #064328 0%,
+          #0b2419 55%,
+          #11130f 100%
+        );
+    }
+
+    .hero::after {
+      opacity: 0.17;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent 0 5px,
+          rgba(255, 255, 255, 0.16) 6px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 5px,
+          rgba(255, 255, 255, 0.08) 6px
+        );
+    }
+
+    .hero-kicker {
+      max-width: 75%;
+      color: var(--acid);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+
+    .hero h1 {
+      max-width: 900px;
+      margin: 35px 0 22px;
+      font-family: Georgia, serif;
+      font-size: clamp(64px, 13vw, 180px);
+      font-weight: 900;
+      line-height: 0.78;
+      letter-spacing: -0.09em;
+      text-transform: uppercase;
+      text-shadow: 5px 5px 0 var(--red);
+    }
+
+    .hero h1 span {
+      display: block;
+      margin-left: 12vw;
+      color: var(--acid);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      max-width: 510px;
+      margin: 35px 0 26px;
+      color: #e2ddc5;
+      font-size: 13px;
+      line-height: 1.8;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cta {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border: 1px solid var(--acid);
+      background: var(--acid);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-align: center;
+      text-transform: uppercase;
+      transition: 0.2s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+      border-color: var(--red);
+      background: var(--red);
+      color: white;
+    }
+
+    .cta.outline {
+      border-color: var(--cream);
+      background: transparent;
+      color: var(--cream);
+    }
+
+    .cta.outline:hover {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 14%;
+      right: 8%;
+      width: clamp(120px, 19vw, 235px);
+      aspect-ratio: 1;
+      border: 5px solid var(--acid);
+      box-shadow: 9px 10px 0 var(--red);
+      object-fit: cover;
+      transform: rotate(7deg);
+    }
+
+    .slash {
+      position: absolute;
+      right: 4%;
+      bottom: 10%;
+      color: var(--red);
+      font-family: Georgia, serif;
+      font-size: clamp(36px, 7vw, 90px);
+      opacity: 0.9;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    /* ==============================
+       5. ABOUT SECTION
+    ============================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 5vw;
+      padding: 9vh 7vw;
+      background: var(--acid);
+      color: var(--ink);
+    }
+
+    .section-tag {
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .about-grid h2,
+    .archive-head h2 {
+      margin: 17px 0;
+      font-family: Georgia, serif;
+      font-size: clamp(40px, 6vw, 82px);
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+    }
+
+    .about-copy {
+      max-width: 610px;
+      margin: 0 0 26px;
+      font-size: clamp(15px, 1.5vw, 19px);
+      line-height: 1.8;
+    }
+
+    .about-copy strong {
+      padding: 2px 5px;
+      background: var(--ink);
+      color: var(--acid);
+    }
+
+    .member-frame {
+      display: flex;
+      min-width: 0;
+      min-height: 260px;
+      flex-direction: column;
+      padding: 12px;
+      background: var(--ink);
+      box-shadow: 12px 12px 0 var(--red);
+      transform: rotate(2deg);
+    }
+
+    .member-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1px solid rgba(245, 237, 207, 0.4);
+      background: #e5e5e5;
+      object-fit: contain;
+    }
+
+    .frame-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 3px 2px;
+      color: var(--cream);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    /* ==============================
+       6. MANIFESTO
+    ============================== */
+    .manifesto {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 7vh 7vw;
+      background: var(--red);
+    }
+
+    .manifesto p {
+      max-width: 760px;
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(26px, 4vw, 54px);
+      font-style: italic;
+      line-height: 1.05;
+    }
+
+    .manifesto small {
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    /* ==============================
+       7. ARCHIVE SECTION
+    ============================== */
+    .archive {
+      position: relative;
+      min-height: calc(100svh - var(--header-height));
+      overflow: hidden;
+      padding: 7vh 5vw 9vh;
+      background: #a90f17;
+    }
+
+    .archive::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background:
+        radial-gradient(
+          circle at 90% 10%,
+          rgba(240, 230, 0, 0.3),
+          transparent 25%
+        ),
+        repeating-linear-gradient(
+          135deg,
+          transparent 0 18px,
+          rgba(255, 230, 0, 0.06) 19px 21px
+        );
+    }
+
+    .archive-head {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 0 1vw 35px;
+    }
+
+    .archive-head h2 {
+      margin-bottom: 0;
+      font-size: clamp(54px, 10vw, 130px);
+      text-shadow: 4px 4px var(--ink);
+    }
+
+    .archive-head p {
+      max-width: 220px;
+      font-size: 11px;
+      line-height: 1.7;
+      letter-spacing: 1px;
+    }
+
+    /* Gallery */
+    .gallery-wrap {
+      position: relative;
+    }
+
+    .gallery {
+      display: grid;
+      grid-auto-columns: minmax(260px, 31vw);
+      grid-auto-flow: column;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 10px 1vw 25px;
+      overscroll-behavior-x: contain;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: var(--acid) rgba(0, 0, 0, 0.2);
+      scrollbar-width: thin;
+    }
+
+    .gallery-card {
+      position: relative;
+      min-width: 0;
+      padding: 10px;
+      background: var(--ink);
+      scroll-snap-align: center;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-card:hover {
+      transform: rotate(0) translateY(-8px);
+    }
+
+    .archive-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border: 1px solid rgba(245, 237, 207, 0.25);
+      background: #111;
+      object-fit: cover;
+    }
+
+    .gallery-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 3px 3px;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .gallery-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 0 1vw;
+    }
+
+    .gallery-controls button {
+      width: 45px;
+      height: 45px;
+      border: 1px solid var(--cream);
+      background: transparent;
+      color: var(--cream);
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .gallery-controls button:hover {
+      border-color: var(--acid);
+      background: var(--acid);
+      color: var(--ink);
+    }
+
+    .archive-note {
+      margin: 20px 1vw 0;
+      color: #f5d5b6;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    /* ==============================
+       8. FOOTER
+    ============================== */
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 24px 5vw;
+      background: #0b100c;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    footer a {
+      color: var(--acid);
+    }
+
+    /* ==============================
+       9. TABLET RESPONSIVE
+    ============================== */
+    @media (max-width: 1000px) {
+      .hero {
+        padding-right: 6vw;
+        padding-left: 6vw;
+      }
+
+      .hero h1 {
+        max-width: 75%;
+      }
+
+      .stamp {
+        right: 6%;
+        width: clamp(130px, 18vw, 190px);
+      }
+
+      .about-grid {
+        gap: 4vw;
+      }
+
+      .gallery {
+        grid-auto-columns: minmax(250px, 38vw);
+      }
+    }
+
+    /* ==============================
+       10. MOBILE RESPONSIVE
+    ============================== */
+    @media (max-width: 700px) {
+      :root {
+        --header-height: 64px;
+      }
+
+      .site-header {
+        min-height: var(--header-height);
+        padding: 12px 5vw;
+      }
+
+      .wordmark {
+        letter-spacing: -1.5px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px 5vw 22px;
+        border-bottom: 1px solid var(--line);
+        background: #0c110d;
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: min(760px, calc(100svh - var(--header-height)));
+        padding: 145px 7vw 70px;
+      }
+
+      .hero-kicker {
+        max-width: 75%;
+        font-size: 9px;
+        line-height: 1.7;
+        letter-spacing: 2.5px;
+      }
+
+      .hero h1 {
+        max-width: 100%;
+        margin: 38px 0 20px;
+        font-size: clamp(58px, 17vw, 112px);
+        line-height: 0.86;
+        letter-spacing: -0.075em;
+      }
+
+      .hero h1 span {
+        margin-left: 12vw;
+      }
+
+      .hero-sub {
+        max-width: 100%;
+        font-size: 12px;
+      }
+
+      .stamp {
+        top: 20px;
+        right: 7vw;
+        width: 92px;
+        border-width: 3px;
+        box-shadow: 5px 6px 0 var(--red);
+      }
+
+      .slash {
+        right: 3%;
+        bottom: 5%;
+        font-size: 38px;
+      }
+
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+        padding: 8vh 7vw;
+      }
+
+      .member-frame {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      .member-photo {
+        aspect-ratio: 4 / 3;
+      }
+
+      .manifesto {
+        padding: 7vh 7vw;
+      }
+
+      .archive {
+        padding: 58px 5vw 70px;
+      }
+
+      .archive-head {
+        display: block;
+        margin-bottom: 25px;
+      }
+
+      .archive-head h2 {
+        font-size: clamp(52px, 15vw, 88px);
+      }
+
+      .archive-head p {
+        max-width: 100%;
+      }
+
+      .gallery {
+        grid-auto-columns: 78vw;
+        gap: 14px;
+        padding-right: 2vw;
+        padding-left: 2vw;
+      }
+
+      .gallery-card {
+        padding: 8px;
+      }
+
+      .gallery-controls {
+        padding: 0 2vw;
+      }
+    }
+
+    /* ==============================
+       11. SMALL PHONE
+    ============================== */
+    @media (max-width: 420px) {
+      .hero {
+        min-height: 640px;
+        padding-top: 132px;
+      }
+
+      .hero h1 {
+        font-size: clamp(54px, 16.5vw, 72px);
+      }
+
+      .hero-actions {
+        gap: 9px;
+      }
+
+      .cta {
+        padding: 13px 14px;
+        font-size: 9px;
+        letter-spacing: 1.3px;
+      }
+
+      .about-grid {
+        padding: 58px 7vw;
+      }
+
+      .manifesto {
+        padding: 55px 7vw;
+      }
+
+      .archive-head h2 {
+        font-size: 54px;
+      }
+
+      .gallery {
+        grid-auto-columns: 84vw;
+      }
+
+      footer {
+        padding: 22px 6vw;
+        font-size: 8px;
+        letter-spacing: 1.2px;
+      }
+    }
+
+    /* ==============================
+       12. REDUCED MOTION
+    ============================== */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="wordmark" href="#about" aria-label="TISHOT 45 home">
+      TISHOT'45<span>®</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      ☰
+    </button>
+
+    <nav class="nav" id="main-navigation" aria-label="Main navigation">
+      <a href="#about" class="active" data-page="about">01 / ABOUT</a>
+      <a href="#archive" data-page="archive">02 / THE ARCHIVE</a>
+      <a
+        href="https://www.instagram.com/tishot.45/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        INSTAGRAM ↗
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ABOUT PAGE -->
+    <section class="page active" id="about">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-kicker">
+          A ROLEPLAY CIRCLE <br>
+            EST. 02/12/2026.
+        </div>
+
+        <h1>TISHOT'<span>45</span></h1>
+
+        <p class="hero-sub">
+          THIRTY PEOPLE. TWO WORLDS. ONE CIRCLE.<br>
+          AN UNOFFICIAL MEETING POINT FOR THE CORTIS &amp; LNGSHOT RP UNIVERSE.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="cta"
+            href="https://www.instagram.com/tishot.45/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ENTER THE IG ↗
+          </a>
+
+          <a class="cta outline" href="#archive" data-goto="archive">
+            VIEW THE ARCHIVE ↓
+          </a>
+        </div>
+
+        <img
+          class="stamp"
+          src="assets/logo.webp"
+          alt="TISHOT'45 official logo"
+        >
+
+        <div class="slash" aria-hidden="true">الشمس</div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="about-grid">
+        <div class="about-content">
+          <div class="section-tag">01 — WHO WE ARE</div>
+
+          <h2>ABOUT<br>TISHOT'45</h2>
+
+          <p class="about-copy">
+            TISHOT'45 is a circle that will be filled by 30 people. TISHOT
+            itself comes from the abbreviation of the respective music bands
+            <strong>CORTIS &amp; LNGSHOT</strong>. This means, this roleplay
+            circle will be filled by Cortis and Lngshot RP-ERS. 4 &amp; 5 comes
+            from the number of members of each of the two groups.
+          </p>
+
+          <a
+            class="cta"
+            href="https://www.instagram.com/tishot.45/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            FOLLOW @TISHOT.45 ↗
+          </a>
+        </div>
+
+        <div class="member-frame">
+          <img
+            class="member-photo"
+            src="assets/members-group.png"
+            alt="TISHOT'45 member group photo"
+            loading="lazy"
+          >
+
+          <div class="frame-caption">
+            <span>THE PEOPLE</span>
+            <span>MEMBERS / T45</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANIFESTO -->
+      <section class="manifesto">
+        <p>
+          “Broadcast ( مجتمع الشرق الأوسط ) The Underground ✚ ® الليل 66-ØR Noise Department +est. 021226 Asphalt مجتمع المتمردين  &. منطقة تيشوت هنا و Never Dies.. ✶.. Urban Relics ®.”
+        </p>
+
+        <small>NO RULES BUT THE RHYTHM / TISHOT'45</small>
+      </section>
+
+    </section>
+
+    <!-- ARCHIVE PAGE -->
+    <section class="page" id="archive">
+
+      <div class="archive">
+
+        <!-- ARCHIVE HEADER -->
+        <div class="archive-head">
+          <div>
+            <div class="section-tag" style="color: var(--acid);">
+              02 — VISUAL DIARY / 09 FRAMES
+            </div>
+
+            <h2>THE<br>ARCHIVE.</h2>
+          </div>
+
+          <p>
+            MEMORIES, MEMBERS MOMENTS &amp; EVERYTHING IN BETWEEN.<br>
+            SWIPE TO EXPLORE THE NINE FRAMES.
+          </p>
+        </div>
+
+        <!-- GALLERY -->
+        <div class="gallery-wrap">
+
+          <div class="gallery" id="gallery" aria-label="Nine photo gallery">
+
+            <article class="gallery-card" style="--tilt: -2deg;">
+              <img
+                class="archive-photo"
+                src="assets/archive/01.jpg"
+                alt="TISHOT'45 archive photo 1"
+                loading="lazy"
+              >
+              <div class="gallery-label">
+                <b>FRAME 01</b>
+                <span>ARCHIVE / 001</span>
+              </div>
+            </article>
+
+            <article class="gallery-card" style="--tilt: 1.5deg;">
+              <img
+                class="archive-photo"
+                src="assets/archive/02.jpg"
+                alt="TISHOT'45 archive photo 2"
+                loading="lazy"
+              >
+              <div class="gallery-label">
+                <b>FRAME 02</b>
+                <span>ARCHIVE / 002</span>
+              </div>
+            </article>
+
+            <article class="gallery-card" style="--tilt: -1deg;">
+              <img
+                class="archive-photo"
+                src="assets/archive/03.jpg"
+                alt="TISHOT'45 archive photo 3"
+                loading="lazy"
+              >
+              <div class="gallery-label">
+                <b>FRAME 03</b>
+                <span>ARCHIVE / 003</span>
+              </div>
+            </article>
+
+            <article class="gallery-card" style="--tilt: 2deg;">
+              <img
+                class="archive-photo"
+                src="assets/archive/04.jpg"
+                alt="TISHOT'45 archive photo 4"
+                loading="lazy"
+              >
+              <div class="gallery-label">
+                <b>FRAME 04</b>
+                <span>ARCHIVE / 004</span>
+              </div>
+            </article>
+
+            <article class="gallery-card" style="--tilt: -1.5deg;">
+              <img
+                class="archive-photo"
+                src="assets/archive/05.jpg"
+                alt="TISHOT'45 archive photo 5"
+                loading="lazy"
+              >
+              <div class="gallery-label">
+                <b>FRAME 05</b>
+                <span>ARCHIVE / 005</span>
+              </div>
+            </article>
+
+            <article class="gallery-card" style="--tilt: 1deg;">
+              <img
+                class="archive-photo"
+                src="assets/archive/06.jpg"
+                alt="TISHOT'45 archive photo 6"
+                loading="lazy"
+              >
+              <div class="gallery-label">
+                <b>FRAME 06</b>
+                <span>ARCHIVE / 006</span>
+              </div>
+            </article>
+
+            <article class="gallery-card" style="--tilt: -2deg;">
+              <img
+                class="archive-photo"
+                src="assets/archive/07.jpg"
+                alt="TISHOT'45 archive photo 7"
+                loading="lazy"
+              >
+              <div class="gallery-label">
+                <b>FRAME 07</b>
+                <span>ARCHIVE / 007</span>
+              </div>
+            </article>
+
+            <article class="gallery-card" style="--tilt: 1.5deg;">
+              <img
+                class="archive-photo"
+                src="assets/archive/08.jpg"
+                alt="TISHOT'45 archive photo 8"
+                loading="lazy"
+              >
+              <div class="gallery-label">
+                <b>FRAME 08</b>
+                <span>ARCHIVE / 008</span>
+              </div>
+            </article>
+
+            <article class="gallery-card" style="--tilt: -1deg;">
+              <img
+                class="archive-photo"
+                src="assets/archive/09.jpg"
+                alt="TISHOT'45 archive photo 9"
+                loading="lazy"
+              >
+              <div class="gallery-label">
+                <b>FRAME 09</b>
+                <span>ARCHIVE / 009</span>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- GALLERY BUTTONS -->
+          <div class="gallery-controls">
+            <button type="button" id="prev" aria-label="Previous photos">
+              ←
+            </button>
+
+            <button type="button" id="next" aria-label="Next photos">
+              →
+            </button>
+          </div>
+
+        </div>
+
+        <p class="archive-note">
+          DRAG / SWIPE / SCROLL — 09 FRAMES, ENDLESS STORIES.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© TISHOT'45 — ALL RIGHTS RESERVED</span>
+
+    <span>
+      BUILT FOR THE CIRCLE ·
+      <a
+        href="https://www.instagram.com/tishot.45/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        @TISHOT.45 ↗
+      </a>
+    </span>
+  </footer>
+
+  <script>
+    /* ==============================
+       1. PAGE NAVIGATION
+    ============================== */
+
+    const pages = [...document.querySelectorAll(".page")];
+    const pageLinks = [...document.querySelectorAll("[data-page]")];
+
+    const navigation = document.querySelector(".nav");
+    const menuButton = document.querySelector(".menu-toggle");
+
+    function showPage(pageName, updateHistory = true) {
+      const targetPage = document.getElementById(pageName);
+
+      if (!targetPage || !targetPage.classList.contains("page")) {
+        pageName = "about";
+      }
+
+      pages.forEach((page) => {
+        page.classList.toggle("active", page.id === pageName);
+      });
+
+      pageLinks.forEach((link) => {
+        const isActive = link.dataset.page === pageName;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      if (updateHistory) {
+        history.pushState(
+          { page: pageName },
+          "",
+          `#${pageName}`
+        );
+      }
+
+      navigation.classList.remove("open");
+
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation");
+      menuButton.textContent = "☰";
+
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth"
+      });
+    }
+
+    pageLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        showPage(link.dataset.page);
+      });
+    });
+
+    document.querySelectorAll("[data-goto]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        showPage(link.dataset.goto);
+      });
+    });
+
+    function syncPageWithHash() {
+      const requestedPage = location.hash.replace("#", "");
+
+      const pageName =
+        requestedPage === "archive" ? "archive" : "about";
+
+      showPage(pageName, false);
+    }
+
+    window.addEventListener("popstate", syncPageWithHash);
+    window.addEventListener("hashchange", syncPageWithHash);
+
+    const initialPage =
+      location.hash === "#archive" ? "archive" : "about";
+
+    showPage(initialPage, false);
+
+
+    /* ==============================
+       2. MOBILE NAVIGATION
+    ============================== */
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        navigation.classList.contains("open")
+      ) {
+        navigation.classList.remove("open");
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        menuButton.textContent = "☰";
+
+        menuButton.focus();
+      }
+    });
+
+
+    /* ==============================
+       3. ARCHIVE GALLERY
+    ============================== */
+
+    const gallery = document.getElementById("gallery");
+
+    const previousButton = document.getElementById("prev");
+    const nextButton = document.getElementById("next");
+
+    function scrollGallery(direction) {
+      const firstCard = gallery.querySelector(".gallery-card");
+
+      if (!firstCard) return;
+
+      const cardGap =
+        parseFloat(getComputedStyle(gallery).columnGap) || 0;
+
+      const scrollDistance =
+        firstCard.getBoundingClientRect().width + cardGap;
+
+      gallery.scrollBy({
+        left: direction * scrollDistance,
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth"
+      });
+    }
+
+    previousButton.addEventListener("click", () => {
+      scrollGallery(-1);
+    });
+
+    nextButton.addEventListener("click", () => {
+      scrollGallery(1);
+    });
+
+  </script>
+
+</body>
+</html>
